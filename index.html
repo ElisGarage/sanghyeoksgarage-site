@@ -1285,5 +1285,11 @@ document.getElementById("kmStop").addEventListener("click",function(){
   });
 })();
 </script>
+<style>#km-gag,#gag{display:none}body.km-gag-tab main>*{display:none!important}body.km-gag-tab main>.km-chips,body.km-gag-tab main>#km-gag,body.km-gag-tab main>#gag{display:block!important}body.km-gag-tab main>.km-chips{display:flex!important}</style>
+<script>(function(){function gag(on){document.body.classList.toggle("km-gag-tab",on);window.scrollTo(0,0);}
+document.querySelectorAll(".km-chip").forEach(function(c){c.addEventListener("click",function(e){if(c.dataset.km==="km-gag"){e.preventDefault();gag(true);}else{gag(false);}});});
+document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener("click",function(){gag(a.getAttribute("data-goto")==="gag");});});
+var mk=document.getElementById("kmMakeCard");if(mk)mk.addEventListener("click",function(){gag(false);setTimeout(function(){document.getElementById("km-commission").scrollIntoView({behavior:"smooth"});},50);});
+if(location.hash==="#km-gag"||location.hash==="#gag")gag(true);})();</script>
 </body>
 </html>
