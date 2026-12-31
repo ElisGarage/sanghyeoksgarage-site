@@ -1458,5 +1458,42 @@ window.addEventListener("pageshow",function(e){if(e.persisted||leftApp){leftApp=
   });
 })();
 </script>
+<!-- km-bike-push-v16 -->
+<style>
+/* The black Ducati logo lunges forward and shoves the two title halves apart. */
+#kmTitle .km-center{z-index:3}
+#kmTitle .km-center::before,#kmTitle .km-center::after{content:"";position:absolute;top:46%;width:46%;height:5px;border-radius:999px;opacity:0;pointer-events:none;will-change:transform,opacity}
+#kmTitle .km-center::before{right:88%;background:linear-gradient(90deg,transparent,rgba(77,148,255,.95));transform-origin:right center}
+#kmTitle .km-center::after{left:88%;background:linear-gradient(90deg,rgba(225,29,46,.95),transparent);transform-origin:left center}
+#kmTitle.km-open .km-half{transition:transform .82s cubic-bezier(.22,1,.36,1) .14s;will-change:transform}
+#kmTitle.km-open .km-left{transform:translate3d(-104%,0,0);box-shadow:inset -28px 0 42px -28px rgba(77,148,255,.9)}
+#kmTitle.km-open .km-right{transform:translate3d(104%,0,0);box-shadow:inset 28px 0 42px -28px rgba(225,29,46,.75)}
+#kmTitle.km-open .km-center{opacity:1;animation:kmBikePush .92s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+#kmTitle.km-open .km-center img{animation:kmBikeShake .92s cubic-bezier(.22,1,.36,1) both;will-change:transform}
+#kmTitle.km-open .km-arrow{opacity:0;transform:translate3d(0,18px,0);transition:opacity .18s ease,transform .18s ease}
+#kmTitle.km-open .km-center::before{animation:kmPushStreakL .82s cubic-bezier(.22,1,.36,1) .12s both}
+#kmTitle.km-open .km-center::after{animation:kmPushStreakR .82s cubic-bezier(.22,1,.36,1) .12s both}
+@keyframes kmBikePush{
+ 0%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+ 16%{opacity:1;transform:translate3d(0,7px,0) scale(.955) rotate(-1.2deg)}
+ 38%{opacity:1;transform:translate3d(0,-5px,0) scale(1.34) rotate(.8deg)}
+ 68%{opacity:.98;transform:translate3d(0,-8px,0) scale(1.82) rotate(0deg)}
+ 100%{opacity:0;transform:translate3d(0,-12px,0) scale(2.35) rotate(0deg)}
+}
+@keyframes kmBikeShake{
+ 0%,100%{transform:translate3d(0,0,0)}
+ 14%{transform:translate3d(-2px,1px,0)}
+ 24%{transform:translate3d(2px,-1px,0)}
+ 34%{transform:translate3d(-1px,0,0)}
+ 46%{transform:translate3d(0,0,0)}
+}
+@keyframes kmPushStreakL{0%{opacity:0;transform:scaleX(.25)}35%{opacity:1}100%{opacity:0;transform:translate3d(-42vw,0,0) scaleX(2.4)}}
+@keyframes kmPushStreakR{0%{opacity:0;transform:scaleX(.25)}35%{opacity:1}100%{opacity:0;transform:translate3d(42vw,0,0) scaleX(2.4)}}
+@media (prefers-reduced-motion:reduce){
+ #kmTitle.km-open .km-center,#kmTitle.km-open .km-center img,#kmTitle.km-open .km-center::before,#kmTitle.km-open .km-center::after{animation:none!important}
+ #kmTitle.km-open .km-half{transition-duration:.15s!important;transition-delay:0s!important}
+ #kmTitle.km-open .km-center{opacity:0;transform:none}
+}
+</style>
 </body>
 </html>
