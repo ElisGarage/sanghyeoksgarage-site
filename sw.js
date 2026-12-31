@@ -1,5 +1,5 @@
-const CACHE = 'kim-makes-v1';
-const SHELL = ['/', '/index.html', '/manifest.json', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/icon-maskable-512.png', '/assets/apple-touch-icon.png'];
+const CACHE = 'kim-makes-v4';
+const SHELL = ['/', '/index.html', '/manifest.json', '/assets/icon.svg?v=4', '/assets/icon-maskable.svg?v=4', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   // App shell assets: cache-first, then network.
   event.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok && SHELL.includes(url.pathname)) {
+      if (res.ok && SHELL.includes(url.pathname + url.search)) {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(req, copy));
       }
