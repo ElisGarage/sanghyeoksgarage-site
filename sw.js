@@ -1,4 +1,4 @@
-const CACHE = 'kim-makes-v12';
+const CACHE = 'kim-makes-v13';
 const SHELL = ['/', '/index.html', '/manifest.json', '/assets/icon.svg?v=4', '/assets/icon-maskable.svg?v=4', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
