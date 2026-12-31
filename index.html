@@ -500,38 +500,41 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <p class="km-install-help" id="kmInstallHelp">On Android Chrome: tap the ⋮ menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
 </div>
 <nav class="km-chips" aria-label="Kim Makes sections">
- <a class="km-chip" href="#km-commission" data-km="km-commission">Commission</a>
+ <a class="km-chip" href="#km-home" data-km="km-home">Shop</a>
  <a class="km-chip" href="#km-sewing" data-km="km-sewing">Sewing</a>
  <a class="km-chip" href="#km-printing" data-km="km-printing">3D Printing</a>
  <a class="km-chip" href="#km-merch" data-km="km-merch">Merch</a>
  <a class="km-chip" href="#km-deckbox" data-km="km-deckbox">Deck Box</a>
  <a class="km-chip" href="#km-gag" data-km="km-gag">Gag Gift</a>
+ <a class="km-chip" href="#km-commission" data-km="km-commission">Commission</a>
  <a class="km-chip" href="#about" data-km="about">About</a>
 </nav>
-<section class="km-sec km-commission" id="km-commission">
- <h2>Kim Makes — Commission</h2>
- <p class="km-tag">Custom orders first. Sewing, 3D-printed motorcycles, merch, deck boxes, and gag cards — made by Eli in Tomball, Texas. Tell me what you want and I will reply with a price and timing before anything is made.</p>
- <div class="km-grid">
-  <div class="km-card"><h3>1. Pick a thing</h3><p>Sewn clothes or bags, a motorcycle mini, merch, a Kim Corp deck box, or a gag card.</p></div>
-  <div class="km-card"><h3>2. Send the idea</h3><p>Use the form below. It prepares an email draft for you — nothing is sent until you press send in your own email app.</p></div>
-  <div class="km-card"><h3>3. Price first</h3><p>Items without a set price say “Ask for a price.” No price is guessed here.</p></div>
+<style>
+.km-home{border-color:rgba(77,148,255,.45);background:radial-gradient(700px 320px at 15% 0%,rgba(225,29,46,.28),transparent 60%),radial-gradient(700px 320px at 90% 10%,rgba(46,124,246,.32),transparent 60%),rgba(13,16,28,.85)}
+.km-home h2{font-size:clamp(34px,8vw,58px);line-height:1.02}
+.km-shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.km-shopcard{display:block;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;min-height:150px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02));transition:transform .18s ease,border-color .18s ease}
+.km-shopcard:hover,.km-shopcard:focus-visible{transform:translateY(-3px);border-color:#e11d2e}
+.km-shopcard .km-ico{font-size:34px;line-height:1}
+.km-shopcard h3{margin:10px 0 6px;font-size:24px}
+.km-shopcard p{margin:0;opacity:.88}
+.km-shopcard .km-go{display:inline-block;margin-top:14px;font-weight:800;color:#ffd166}
+.km-shopcard.km-feature{grid-column:span 2;background:linear-gradient(135deg,rgba(225,29,46,.34),rgba(46,124,246,.26)),rgba(13,16,28,.9)}
+@media(max-width:560px){.km-shopcard.km-feature{grid-column:span 1}.km-shopcard{min-height:0}}
+</style>
+<section class="km-sec km-home" id="km-home">
+ <h2>What are you getting?</h2>
+ <p class="km-tag">Sewn, printed, and made by Eli in Tomball, Texas. Tap a card to see it — custom idea? Commission is down below.</p>
+ <div class="km-shopgrid">
+  <a class="km-shopcard km-feature" href="#km-deckbox" data-km="km-deckbox"><span class="km-ico">▣</span><h3>Kim Corp Deck Box</h3><p>Hinged 3D-printed box — deck, tokens, and dice each get a bay.</p><span class="km-go">Standard $30 · Pro $60 →</span></a>
+  <a class="km-shopcard" href="#km-printing" data-km="km-printing"><span class="km-ico">🏍</span><h3>3D Motorcycle Minis</h3><p>Panigale, R3, or your bike — shelf-sized.</p><span class="km-go">See minis →</span></a>
+  <a class="km-shopcard" href="#km-sewing" data-km="km-sewing"><span class="km-ico">✂</span><h3>Sewing</h3><p>Bags, pouches, and clothes sewn to order.</p><span class="km-go">See sewing →</span></a>
+  <a class="km-shopcard" href="#km-merch" data-km="km-merch"><span class="km-ico">👕</span><h3>Merch</h3><p>Tees and hoodies with Kim Makes energy.</p><span class="km-go">See merch →</span></a>
+  <a class="km-shopcard" href="#km-gag" data-km="km-gag"><span class="km-ico">🃏</span><h3>Gag Gift Cards</h3><p>Design a roast card with their name on it.</p><span class="km-go">Open gag tab →</span></a>
+  <a class="km-shopcard" href="#km-commission" data-km="km-commission"><span class="km-ico">✦</span><h3>Commission</h3><p>Got your own idea? Ask for a custom make.</p><span class="km-go">Start a commission →</span></a>
  </div>
- <form class="km-form" id="kmForm" style="margin-top:18px">
-  <label>Your name <input name="name" required autocomplete="name"></label>
-  <label>What do you want?
-   <select name="category" id="kmCategory">
-    <option>Commission / custom</option><option>Sewing</option><option>3D Printing — motorcycle</option>
-    <option>Merch</option><option>Deck Box (Kim Corp)</option><option>Gag Gift</option>
-   </select></label>
-  <label>Details <textarea name="details" id="kmDetails" rows="6" required placeholder="Size, colors, bike model, words on the card..."></textarea></label>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button class="km-btn" type="submit">Prepare email draft</button>
-   <button class="km-btn alt" type="button" id="kmCopy">Copy request text</button>
-  </div>
-  <p class="km-note">This site has no inbox, so the form does <strong>not</strong> send anything by itself. “Prepare email draft” opens your email app addressed to kimcorpdeckbox@gmail.com with the text filled in. You review it and press send yourself.</p>
-  <p class="km-note" id="kmStatus" role="status"></p>
- </form>
 </section>
+
 <section class="km-sec" id="km-sewing"><h2>Sewing</h2><p class="km-tag">Clothes and bags, stitched by hand at the machine.</p>
  <div class="km-grid">
   <div class="km-card"><h3>Tote bag</h3><p>A carry-everything bag sewn to order. Pick your fabric and size.</p><p class="km-price">Ask for a price</p></div>
@@ -554,6 +557,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="km-card"><h3>Kim Corp Deck Box — Standard</h3><p>Hinged 3D-printed box: deck bay, token bay the same size, smaller dice bay.</p><p class="km-price">$30</p></div>
   <div class="km-card"><h3>Kim Corp Deck Box — LP Counter</h3><p>Same shell, life-point screen in the lid. (Called “Pro” in Kim Makes.)</p><p class="km-price">$60</p></div>
  </div></section>
+<section class="km-sec km-commission" id="km-commission">
+ <h2>Commission — Custom Orders</h2>
+ <p class="km-tag">Want something made just for you? Sewing, 3D-printed motorcycles, merch, deck boxes, and gag cards — made by Eli in Tomball, Texas. Tell me what you want and I will reply with a price and timing before anything is made.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>1. Pick a thing</h3><p>Sewn clothes or bags, a motorcycle mini, merch, a Kim Corp deck box, or a gag card.</p></div>
+  <div class="km-card"><h3>2. Send the idea</h3><p>Use the form below. It prepares an email draft for you — nothing is sent until you press send in your own email app.</p></div>
+  <div class="km-card"><h3>3. Price first</h3><p>Items without a set price say “Ask for a price.” No price is guessed here.</p></div>
+ </div>
+ <form class="km-form" id="kmForm" style="margin-top:18px">
+  <label>Your name <input name="name" required autocomplete="name"></label>
+  <label>What do you want?
+   <select name="category" id="kmCategory">
+    <option>Commission / custom</option><option>Sewing</option><option>3D Printing — motorcycle</option>
+    <option>Merch</option><option>Deck Box (Kim Corp)</option><option>Gag Gift</option>
+   </select></label>
+  <label>Details <textarea name="details" id="kmDetails" rows="6" required placeholder="Size, colors, bike model, words on the card..."></textarea></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="km-btn" type="submit">Prepare email draft</button>
+   <button class="km-btn alt" type="button" id="kmCopy">Copy request text</button>
+  </div>
+  <p class="km-note">This site has no inbox, so the form does <strong>not</strong> send anything by itself. “Prepare email draft” opens your email app addressed to kimcorpdeckbox@gmail.com with the text filled in. You review it and press send yourself.</p>
+  <p class="km-note" id="kmStatus" role="status"></p>
+ </form>
+</section>
 <section class="km-sec" id="km-gag"><h2>Gag Gift</h2><p class="km-tag">Not a greeting card. A weaponized trading card with their name on it. Design it here, then Eli prints the real thing.</p>
  <div class="km-gagwrap">
   <div>
@@ -588,7 +615,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 document.querySelectorAll(".km-chip").forEach(function(c){c.addEventListener("click",function(){
  document.querySelectorAll(".km-chip").forEach(function(x){x.classList.remove("km-active")});
  c.classList.add("km-active");});});
-var first=document.querySelector('.km-chip[data-km="km-commission"]'); if(first)first.classList.add("km-active");
+var first=document.querySelector('.km-chip[data-km="km-home"]'); if(first)first.classList.add("km-active");
 // Commission: prepare draft only, never fake-send.
 function requestText(){var f=document.getElementById("kmForm");
  return "Kim Makes commission request\nName: "+f.name.value+"\nCategory: "+f.category.value+"\nDetails:\n"+f.details.value;}
@@ -1331,9 +1358,9 @@ document.getElementById("kmStop").addEventListener("click",function(){
 </script>
 <style>#km-gag,#gag{display:none}body.km-gag-tab main>*{display:none!important}body.km-gag-tab main>.km-chips,body.km-gag-tab main>#km-gag,body.km-gag-tab main>#gag{display:block!important}body.km-gag-tab main>.km-chips{display:flex!important}</style>
 <script>(function(){function gag(on){document.body.classList.toggle("km-gag-tab",on);window.scrollTo(0,0);}
-document.querySelectorAll(".km-chip").forEach(function(c){c.addEventListener("click",function(e){if(c.dataset.km==="km-gag"){e.preventDefault();gag(true);}else{gag(false);}});});
+document.querySelectorAll(".km-chip,.km-shopcard").forEach(function(c){c.addEventListener("click",function(e){if(c.dataset.km==="km-gag"){e.preventDefault();gag(true);}else{gag(false);}});});
 document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener("click",function(){gag(a.getAttribute("data-goto")==="gag");});});
 var mk=document.getElementById("kmMakeCard");if(mk)mk.addEventListener("click",function(){gag(false);setTimeout(function(){document.getElementById("km-commission").scrollIntoView({behavior:"smooth"});},50);});
-if(location.hash==="#km-gag"||location.hash==="#gag")gag(true);})();</script>
+if(location.hash==="#km-gag"||location.hash==="#gag")gag(true);document.querySelectorAll(".km-shopcard").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll(".km-chip").forEach(function(x){x.classList.toggle("km-active",x.dataset.km===c.dataset.km);});});});})();</script>
 </body>
 </html>
