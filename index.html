@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Kim Corp Deck Box — two tabs, one site. Shop tab: hinged 3D-printed deck boxes made to order in Tomball, TX (Standard $30, LP Counter $60), Eli's gag cards, and how to order. Videos tab: Real Talk Yu-Gi-Oh! with Eli — five decks, Night 1 and a bonus night of deck videos." />
-<link rel="icon" href="data:," />
+<link rel="icon" href="/assets/icon-192.png" />
+<meta name="theme-color" content="#06080f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kim Makes" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
 <title>Kim Makes · Kim Corp Deck Box</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -392,7 +400,7 @@
 </header>
 
 <main class="wrap" id="top">
-<!-- KIM MAKES MERGED PREVIEW (not published) -->
+<!-- KIM MAKES -->
 <style>
 body{padding-bottom:84px}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
@@ -431,6 +439,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .km-musicbar{position:fixed;right:12px;bottom:12px;z-index:79}
 @media(max-width:560px){.km-sec{padding:20px 14px}.km-player iframe{width:56px;height:34px}}
 </style>
+<style>
+.km-install{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:14px 16px;border:1px solid rgba(225,29,46,.55);border-radius:16px;background:rgba(225,29,46,.12)}
+.km-install strong{font-size:17px}.km-install p{margin:0;flex:1;min-width:200px;opacity:.9;font-size:14px}
+.km-install button{border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;background:#e11d2e;color:#fff;font:inherit}
+.km-install .km-install-help{flex-basis:100%;display:none}
+.km-install .km-install-help.show{display:block}
+@media(display-mode:standalone){.km-install{display:none}}
+</style>
+<div class="km-install" id="kmInstall">
+ <strong>Get the Kim Makes app</strong>
+ <p>Install it on your phone — opens full-screen, no browser bars.</p>
+ <button type="button" id="kmInstallBtn">Install App</button>
+ <p class="km-install-help" id="kmInstallHelp">On Android Chrome: tap the ⋮ menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+</div>
 <nav class="km-chips" aria-label="Kim Makes sections">
  <a class="km-chip" href="#km-commission" data-km="km-commission">Commission</a>
  <a class="km-chip" href="#km-sewing" data-km="km-sewing">Sewing</a>
@@ -460,7 +482,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <button class="km-btn" type="submit">Prepare email draft</button>
    <button class="km-btn alt" type="button" id="kmCopy">Copy request text</button>
   </div>
-  <p class="km-note">This preview site has no inbox, so the form does <strong>not</strong> send anything by itself. “Prepare email draft” opens your email app addressed to kimcorpdeckbox@gmail.com with the text filled in. You review it and press send yourself.</p>
+  <p class="km-note">This site has no inbox, so the form does <strong>not</strong> send anything by itself. “Prepare email draft” opens your email app addressed to kimcorpdeckbox@gmail.com with the text filled in. You review it and press send yourself.</p>
   <p class="km-note" id="kmStatus" role="status"></p>
  </form>
 </section>
@@ -1223,6 +1245,37 @@ document.getElementById("kmStop").addEventListener("click",function(){
       });
     })(bas[b]);
   }
+})();
+</script>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js', {scope:'/'}).catch(function(){});
+    });
+  }
+  var deferred = null;
+  var btn = document.getElementById('kmInstallBtn');
+  var help = document.getElementById('kmInstallHelp');
+  var box = document.getElementById('kmInstall');
+  if (!btn || !box) return;
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+    box.style.display = 'none'; return;
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null; box.style.display = 'none';
+  });
+  btn.addEventListener('click', function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; }).catch(function(){});
+    } else if (help) {
+      help.classList.toggle('show');
+    }
+  });
 })();
 </script>
 </body>
