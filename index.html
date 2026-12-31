@@ -556,11 +556,161 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="km-card"><h3>Graphic tee</h3><p>A tee with a design that actually means something. Sizes by request.</p><p class="km-price">Ask for a price</p></div>
   <div class="km-card"><h3>Hoodie</h3><p>Heavy, warm, and printed with the good stuff.</p><p class="km-price">Ask for a price</p></div>
  </div></section>
-<section class="km-sec" id="km-deckbox"><h2>Deck Box</h2><p class="km-tag">By Kim Makes — kept in its own section. Full specs, blueprint, LP counter demo, and ordering are in the Shop section below.</p>
- <div class="km-grid">
-  <div class="km-card"><h3>Kim Makes Deck Box — Standard</h3><p>Hinged 3D-printed box: deck bay, token bay the same size, smaller dice bay.</p><p class="km-price"><s>$30</s> $27 <small>Holiday 10% off</small></p></div>
-  <div class="km-card"><h3>Kim Makes Deck Box — LP Counter</h3><p>Same shell, life-point screen in the lid. (Called “Pro” in Kim Makes.)</p><p class="km-price"><s>$60</s> $54 <small>Holiday 10% off</small></p></div>
- </div></section>
+<section class="km-sec" id="km-deckbox"><h2>Deck Box</h2><p class="km-tag">Kim Makes deck box — specs, blueprint, LP counter demo, and buying right here. Holiday 10% off: Standard <s>$30</s> $27 · Pro / LP Counter <s>$60</s> $54.</p>
+  <!-- BOXES — from Eli's Deck Boxes (Hark site) -->
+  <section id="boxes">
+    <div class="sec-head">
+      <h2>Buy the Deck Box</h2>
+      <p class="sec-sub">Both boxes use the same shell. The LP Counter adds a life-point screen in the lid.</p>
+    </div>
+
+    <div class="boxes">
+      <article class="box-card">
+        <h3>Standard</h3>
+        <p class="box-kind">Deck box</p>
+        <div class="spec">
+          <div class="spec-row"><div class="spec-label">Price</div><div class="spec-price"><s>$30</s> $27</div></div>
+          <div class="spec-row"><div class="spec-label">Lid</div><div class="spec-val">Hinged, with a 1 × 3 in score window on top</div></div>
+          <div class="spec-row"><div class="spec-label">Token bay</div><div class="spec-val">Built-in bay inside the box</div></div>
+          <div class="spec-row"><div class="spec-label">Dice bay</div><div class="spec-val">Built-in bay inside the box</div></div>
+          <div class="spec-row"><div class="spec-label">Outside size</div><div class="spec-val">About 8.5 × 4.2 × 3 in</div><div class="spec-note">216 × 107 × 76 mm</div></div>
+          <div class="spec-row"><div class="spec-label">Life points</div><div class="spec-val">Not included</div></div>
+          <div class="spec-row"><div class="spec-label">Power</div><div class="spec-val">None needed</div></div>
+          <div class="spec-row"><div class="spec-label">Best for</div><div class="spec-val">Any game</div></div>
+        </div>
+        <a class="btn btn-blue km-buy" href="mailto:sanghyeokkim0@gmail.com?subject=Order%3A%20Standard%20deck%20box%20(%2430)">Buy Standard — $27 Holiday</a>
+      </article>
+
+      <article class="box-card">
+        <h3>LP Counter</h3>
+        <p class="box-kind">Deck box with a life-point screen</p>
+        <div class="spec">
+          <div class="spec-row"><div class="spec-label">Price</div><div class="spec-price"><s>$60</s> $54</div></div>
+          <div class="spec-row"><div class="spec-label">Lid</div><div class="spec-val">Hinged, with a built-in color screen</div></div>
+          <div class="spec-row"><div class="spec-label">Token bay</div><div class="spec-val">Built-in bay inside the box</div></div>
+          <div class="spec-row"><div class="spec-label">Dice bay</div><div class="spec-val">Built-in bay inside the box</div></div>
+          <div class="spec-row"><div class="spec-label">Outside size</div><div class="spec-val">About 8.5 × 4.2 × 3 in</div><div class="spec-note">216 × 107 × 76 mm</div></div>
+          <div class="spec-row"><div class="spec-label">Life points</div><div class="spec-val">Tracks both players, 0 to 10,000,000</div><div class="spec-note">Two buttons, plus an optional phone remote over Bluetooth (Chrome on Android)</div></div>
+          <div class="spec-row"><div class="spec-label">Power</div><div class="spec-val">Rechargeable over USB-C</div></div>
+          <div class="spec-row"><div class="spec-label">Best for</div><div class="spec-val">For casual games.</div><div class="spec-note">Most sanctioned tournaments require pen and paper for life points.</div></div>
+        </div>
+
+        <div class="lp-demo" aria-label="Life points counter demo">
+          <h4>Try the counter</h4>
+          <p>This is what the screen in the lid does — tap to duel with the numbers.</p>
+          <div class="lp-players">
+            <div class="lp-player">
+              <div class="who">Player 1</div>
+              <div class="lp-score" id="lp1">8000</div>
+              <div class="lp-btns">
+                <button type="button" data-lp="1" data-delta="1000">+1000</button>
+                <button type="button" data-lp="1" data-delta="500">+500</button>
+                <button type="button" data-lp="1" data-delta="100">+100</button>
+                <button type="button" data-lp="1" data-delta="-100">−100</button>
+                <button type="button" data-lp="1" data-delta="-500">−500</button>
+                <button type="button" data-lp="1" data-delta="-1000">−1000</button>
+              </div>
+            </div>
+            <div class="lp-player">
+              <div class="who">Player 2</div>
+              <div class="lp-score" id="lp2">8000</div>
+              <div class="lp-btns">
+                <button type="button" data-lp="2" data-delta="1000">+1000</button>
+                <button type="button" data-lp="2" data-delta="500">+500</button>
+                <button type="button" data-lp="2" data-delta="100">+100</button>
+                <button type="button" data-lp="2" data-delta="-100">−100</button>
+                <button type="button" data-lp="2" data-delta="-500">−500</button>
+                <button type="button" data-lp="2" data-delta="-1000">−1000</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="lp-reset" id="lpReset">Reset both to 8000</button>
+        </div>
+
+        <a class="btn btn-blue km-buy" href="mailto:sanghyeokkim0@gmail.com?subject=Order%3A%20LP%20Counter%20deck%20box%20(%2460)">Buy LP Counter (Pro) — $54 Holiday</a>
+      </article>
+    </div>
+
+    <div class="blueprint">
+      <figure>
+        <svg viewBox="0 0 640 380" role="img" aria-label="Drawn blueprint of the deck box interior, top view: three compartments side by side — Card first, Token second and the same size as Card, Dice last and smallest as a full rectangle the same full height and depth as Card and Token">
+          <defs>
+            <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="rgba(140,180,255,.16)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="640" height="380" fill="#0d2f66" />
+          <rect x="0" y="0" width="640" height="380" fill="url(#bp-grid)" />
+          <text x="40" y="42" font-family="Anton, 'Arial Narrow', sans-serif" font-size="19" letter-spacing="3" fill="#dbe9ff">KIM MAKES DECK BOX — TOP VIEW</text>
+          <text x="40" y="64" font-family="Barlow, sans-serif" font-size="13" letter-spacing="1.5" fill="#9db9e8">INSIDE LAYOUT · THREE COMPARTMENTS IN ONE ROW</text>
+          <!-- outer box walls -->
+          <rect x="40" y="84" width="560" height="240" fill="none" stroke="#dbe9ff" stroke-width="3" />
+          <rect x="52" y="96" width="536" height="216" fill="none" stroke="#7fb0ff" stroke-width="1.5" />
+          <!-- Card compartment -->
+          <rect x="52" y="96" width="216" height="216" fill="rgba(219,233,255,.06)" stroke="#dbe9ff" stroke-width="2" />
+          <text x="160" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#ffffff">CARD</text>
+          <text x="160" y="224" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" fill="#b9cdef">First — full deck bay</text>
+          <!-- Token compartment -->
+          <rect x="274" y="96" width="216" height="216" fill="rgba(219,233,255,.06)" stroke="#dbe9ff" stroke-width="2" />
+          <text x="382" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#ffffff">TOKEN</text>
+          <text x="382" y="224" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" fill="#b9cdef">Second — same size as Card</text>
+          <!-- Dice compartment: last and smallest — a full rectangle, same full height and depth as Card and Token, just narrower -->
+          <rect x="496" y="96" width="92" height="216" fill="rgba(240,185,62,.10)" stroke="#f0b93e" stroke-width="2" />
+          <text x="542" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="24" letter-spacing="3" fill="#ffd968">DICE</text>
+          <text x="542" y="220" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11.5" fill="#e8cf8f">Last —</text>
+          <text x="542" y="236" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11.5" fill="#e8cf8f">smallest</text>
+          <!-- dimension line under the box -->
+          <line x1="52" y1="344" x2="588" y2="344" stroke="#7fb0ff" stroke-width="1.5" />
+          <line x1="52" y1="336" x2="52" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
+          <line x1="268" y1="336" x2="268" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
+          <line x1="490" y1="336" x2="490" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
+          <line x1="588" y1="336" x2="588" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
+          <text x="160" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9db9e8">CARD</text>
+          <text x="379" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9db9e8">TOKEN — SAME SIZE</text>
+          <text x="542" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#e8cf8f">DICE</text>
+        </svg>
+        <figcaption>My blueprint — the deck box layout I designed, drawn clean.</figcaption>
+      </figure>
+      <div>
+        <h3>Three compartments, side by side</h3>
+        <p>This is my blueprint for the inside of the box: three compartments side by side in one row — Card first, then Token, then Dice at the very end.</p>
+        <p>Printed to order on my Ender 3 V2 in Tomball, TX — I print each box after you order.</p>
+        <div class="blueprint-row" role="img" aria-label="Deck box layout, left to right: Card compartment, Token compartment (same size as Card), and Dice compartment (smallest, last)">
+          <div class="blueprint-bay wide"><b>Card</b><span>First — full deck bay</span></div>
+          <div class="blueprint-bay wide"><b>Token</b><span>Second — same size as Card</span></div>
+          <div class="blueprint-bay small"><b>Dice</b><span>Last — smallest</span></div>
+        </div>
+        <div class="blueprint-parts">
+          <div class="blueprint-part blue"><b>Card — First</b><span>On the left, the same size as the Token compartment.</span></div>
+          <div class="blueprint-part blue"><b>Token — Second</b><span>Next to Card, the same size as the Card compartment.</span></div>
+          <div class="blueprint-part"><b>Dice — Last</b><span>At the very end, and the smallest of the three compartments.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER — from Eli's Deck Boxes -->
+  <section id="order">
+    <div class="sec-head">
+      <h2>How to Order</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><p>Email me which box and color you want.</p></div>
+      <div class="step"><div class="step-num">02</div><p>I'll confirm the price, color and ready date.</p></div>
+      <div class="step"><div class="step-num">03</div><p>Pay by PayPal once confirmed.</p></div>
+      <div class="step"><div class="step-num">04</div><p>Pick up around Tomball, or I ship it.<small>Shipping is quoted separately.</small></p></div>
+    </div>
+    <ul class="details-list">
+      <li>Printed to order. I print each box after you order.</li>
+      <li>Colors depend on filament in stock, so ask.</li>
+      <li>Photos of finished boxes will be added soon.</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-blue" href="mailto:sanghyeokkim0@gmail.com?subject=Deck%20box%20order">Buy by email — sanghyeokkim0@gmail.com</a>
+    </div>
+  </section>
+</section>
+
 <section class="km-sec km-commission" id="km-commission">
  <h2>Commission — Custom Orders</h2>
  <p class="km-tag">Want something made just for you? Sewing, 3D-printed motorcycles, merch, deck boxes, and gag cards — made by Eli in Tomball, Texas. Tell me what you want and I will reply with a price and timing before anything is made.</p>
@@ -705,174 +855,13 @@ document.getElementById("kmStop").addEventListener("click",function(){
 <!-- /KIM MAKES MERGED PREVIEW -->
 
 
-  <!-- HERO — both sites in one -->
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <img class="hero-logo" src="/assets/icon.svg?v=4" alt="Kim Makes logo — black Ducati motorcycle" width="330" height="194" />
-        <p class="hero-kicker">Kim Makes · Tomball, Texas</p>
-        <h1>Kim Makes<br /><span class="gold">Deck Box</span></h1>
-        <p class="hero-sub">Hinged 3D-printed deck boxes, made to order in Tomball, TX — and the home of <strong>Real Talk Yu-Gi-Oh! with Eli</strong>: my real collection, five decks, Night 1 and a bonus night to come, filmed on my Canon. Kaiba first, always. The buying lives in the <strong>Shop</strong> tab; the videos get their own <strong>Videos</strong> tab.</p>
-        <p class="hero-price">Holiday Standard <s>$30</s> $27 <span class="dotsep">·</span> LP Counter <s>$60</s> $54</p>
-        <div class="cta-row">
-          <a class="btn btn-blue" href="mailto:sanghyeokkim0@gmail.com?subject=Deck%20box%20order">Order by email</a>
-          <a class="btn btn-gold" href="#decks" data-goto="decks">Meet the decks</a>
-          <a class="btn btn-ghost" href="#boxes" data-goto="boxes">See the boxes</a>
-        </div>
-      </div>
-      <figure class="hero-art">
-        <img class="logo-art" src="/assets/icon.svg?v=4" alt="Kim Makes logo — black Ducati motorcycle" width="1600" height="940" />
-        <figcaption>The Kim Makes logo — black Ducati, sew · print · create.</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="stats" aria-label="At a glance">
-    <div class="stat"><b>$27</b><span>Standard deck box · holiday</span></div>
-    <div class="stat"><b>$54</b><span>LP Counter deck box · holiday</span></div>
-    <div class="stat"><b>5</b><span>Decks in the collection</span></div>
-    <div class="stat"><b>Night 1</b><span>Kaiba — out first</span></div>
-  </div>
-
   <!-- TABS — the buying in one tab, the videos in their own tab -->
   <div class="tabbar" role="tablist" aria-label="Shop or videos">
-    <button type="button" class="tab-btn shop" id="tab-shop" role="tab" aria-selected="true" aria-controls="panel-shop" data-tabbtn="shop">Shop — Buy Deck Boxes<small>The buying tab: Holiday Standard $27 · LP Counter $54 · gag cards · how to order</small></button>
+    <button type="button" class="tab-btn shop" id="tab-shop" role="tab" aria-selected="true" aria-controls="panel-shop" data-tabbtn="shop">Gag Cards<small>Just for fun — the gag cards</small></button>
     <button type="button" class="tab-btn videos" id="tab-videos" role="tab" aria-selected="false" aria-controls="panel-videos" data-tabbtn="videos">Videos — Real Talk Yu-Gi-Oh!<small>The video tab: five decks, Night 1 + bonus night · goals · both channels</small></button>
   </div>
 
   <div id="panel-shop" role="tabpanel" aria-labelledby="tab-shop">
-
-  <!-- BOXES — from Eli's Deck Boxes (Hark site) -->
-  <section id="boxes">
-    <div class="sec-head">
-      <h2>The Boxes</h2>
-      <p class="sec-sub">Both boxes use the same shell. The LP Counter adds a life-point screen in the lid.</p>
-    </div>
-
-    <div class="boxes">
-      <article class="box-card">
-        <h3>Standard</h3>
-        <p class="box-kind">Deck box</p>
-        <div class="spec">
-          <div class="spec-row"><div class="spec-label">Price</div><div class="spec-price"><s>$30</s> $27</div></div>
-          <div class="spec-row"><div class="spec-label">Lid</div><div class="spec-val">Hinged, with a 1 × 3 in score window on top</div></div>
-          <div class="spec-row"><div class="spec-label">Token bay</div><div class="spec-val">Built-in bay inside the box</div></div>
-          <div class="spec-row"><div class="spec-label">Dice bay</div><div class="spec-val">Built-in bay inside the box</div></div>
-          <div class="spec-row"><div class="spec-label">Outside size</div><div class="spec-val">About 8.5 × 4.2 × 3 in</div><div class="spec-note">216 × 107 × 76 mm</div></div>
-          <div class="spec-row"><div class="spec-label">Life points</div><div class="spec-val">Not included</div></div>
-          <div class="spec-row"><div class="spec-label">Power</div><div class="spec-val">None needed</div></div>
-          <div class="spec-row"><div class="spec-label">Best for</div><div class="spec-val">Any game</div></div>
-        </div>
-        <a class="btn btn-blue" href="mailto:sanghyeokkim0@gmail.com?subject=Order%3A%20Standard%20deck%20box%20(%2430)">Order Standard</a>
-      </article>
-
-      <article class="box-card">
-        <h3>LP Counter</h3>
-        <p class="box-kind">Deck box with a life-point screen</p>
-        <div class="spec">
-          <div class="spec-row"><div class="spec-label">Price</div><div class="spec-price"><s>$60</s> $54</div></div>
-          <div class="spec-row"><div class="spec-label">Lid</div><div class="spec-val">Hinged, with a built-in color screen</div></div>
-          <div class="spec-row"><div class="spec-label">Token bay</div><div class="spec-val">Built-in bay inside the box</div></div>
-          <div class="spec-row"><div class="spec-label">Dice bay</div><div class="spec-val">Built-in bay inside the box</div></div>
-          <div class="spec-row"><div class="spec-label">Outside size</div><div class="spec-val">About 8.5 × 4.2 × 3 in</div><div class="spec-note">216 × 107 × 76 mm</div></div>
-          <div class="spec-row"><div class="spec-label">Life points</div><div class="spec-val">Tracks both players, 0 to 10,000,000</div><div class="spec-note">Two buttons, plus an optional phone remote over Bluetooth (Chrome on Android)</div></div>
-          <div class="spec-row"><div class="spec-label">Power</div><div class="spec-val">Rechargeable over USB-C</div></div>
-          <div class="spec-row"><div class="spec-label">Best for</div><div class="spec-val">For casual games.</div><div class="spec-note">Most sanctioned tournaments require pen and paper for life points.</div></div>
-        </div>
-
-        <div class="lp-demo" aria-label="Life points counter demo">
-          <h4>Try the counter</h4>
-          <p>This is what the screen in the lid does — tap to duel with the numbers.</p>
-          <div class="lp-players">
-            <div class="lp-player">
-              <div class="who">Player 1</div>
-              <div class="lp-score" id="lp1">8000</div>
-              <div class="lp-btns">
-                <button type="button" data-lp="1" data-delta="1000">+1000</button>
-                <button type="button" data-lp="1" data-delta="500">+500</button>
-                <button type="button" data-lp="1" data-delta="100">+100</button>
-                <button type="button" data-lp="1" data-delta="-100">−100</button>
-                <button type="button" data-lp="1" data-delta="-500">−500</button>
-                <button type="button" data-lp="1" data-delta="-1000">−1000</button>
-              </div>
-            </div>
-            <div class="lp-player">
-              <div class="who">Player 2</div>
-              <div class="lp-score" id="lp2">8000</div>
-              <div class="lp-btns">
-                <button type="button" data-lp="2" data-delta="1000">+1000</button>
-                <button type="button" data-lp="2" data-delta="500">+500</button>
-                <button type="button" data-lp="2" data-delta="100">+100</button>
-                <button type="button" data-lp="2" data-delta="-100">−100</button>
-                <button type="button" data-lp="2" data-delta="-500">−500</button>
-                <button type="button" data-lp="2" data-delta="-1000">−1000</button>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="lp-reset" id="lpReset">Reset both to 8000</button>
-        </div>
-
-        <a class="btn btn-blue" href="mailto:sanghyeokkim0@gmail.com?subject=Order%3A%20LP%20Counter%20deck%20box%20(%2460)">Order LP Counter</a>
-      </article>
-    </div>
-
-    <div class="blueprint">
-      <figure>
-        <svg viewBox="0 0 640 380" role="img" aria-label="Drawn blueprint of the deck box interior, top view: three compartments side by side — Card first, Token second and the same size as Card, Dice last and smallest as a full rectangle the same full height and depth as Card and Token">
-          <defs>
-            <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0H0V20" fill="none" stroke="rgba(140,180,255,.16)" stroke-width="1" />
-            </pattern>
-          </defs>
-          <rect x="0" y="0" width="640" height="380" fill="#0d2f66" />
-          <rect x="0" y="0" width="640" height="380" fill="url(#bp-grid)" />
-          <text x="40" y="42" font-family="Anton, 'Arial Narrow', sans-serif" font-size="19" letter-spacing="3" fill="#dbe9ff">KIM MAKES DECK BOX — TOP VIEW</text>
-          <text x="40" y="64" font-family="Barlow, sans-serif" font-size="13" letter-spacing="1.5" fill="#9db9e8">INSIDE LAYOUT · THREE COMPARTMENTS IN ONE ROW</text>
-          <!-- outer box walls -->
-          <rect x="40" y="84" width="560" height="240" fill="none" stroke="#dbe9ff" stroke-width="3" />
-          <rect x="52" y="96" width="536" height="216" fill="none" stroke="#7fb0ff" stroke-width="1.5" />
-          <!-- Card compartment -->
-          <rect x="52" y="96" width="216" height="216" fill="rgba(219,233,255,.06)" stroke="#dbe9ff" stroke-width="2" />
-          <text x="160" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#ffffff">CARD</text>
-          <text x="160" y="224" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" fill="#b9cdef">First — full deck bay</text>
-          <!-- Token compartment -->
-          <rect x="274" y="96" width="216" height="216" fill="rgba(219,233,255,.06)" stroke="#dbe9ff" stroke-width="2" />
-          <text x="382" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#ffffff">TOKEN</text>
-          <text x="382" y="224" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" fill="#b9cdef">Second — same size as Card</text>
-          <!-- Dice compartment: last and smallest — a full rectangle, same full height and depth as Card and Token, just narrower -->
-          <rect x="496" y="96" width="92" height="216" fill="rgba(240,185,62,.10)" stroke="#f0b93e" stroke-width="2" />
-          <text x="542" y="196" text-anchor="middle" font-family="Anton, 'Arial Narrow', sans-serif" font-size="24" letter-spacing="3" fill="#ffd968">DICE</text>
-          <text x="542" y="220" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11.5" fill="#e8cf8f">Last —</text>
-          <text x="542" y="236" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11.5" fill="#e8cf8f">smallest</text>
-          <!-- dimension line under the box -->
-          <line x1="52" y1="344" x2="588" y2="344" stroke="#7fb0ff" stroke-width="1.5" />
-          <line x1="52" y1="336" x2="52" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
-          <line x1="268" y1="336" x2="268" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
-          <line x1="490" y1="336" x2="490" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
-          <line x1="588" y1="336" x2="588" y2="352" stroke="#7fb0ff" stroke-width="1.5" />
-          <text x="160" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9db9e8">CARD</text>
-          <text x="379" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9db9e8">TOKEN — SAME SIZE</text>
-          <text x="542" y="368" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#e8cf8f">DICE</text>
-        </svg>
-        <figcaption>My blueprint — the deck box layout I designed, drawn clean.</figcaption>
-      </figure>
-      <div>
-        <h3>Three compartments, side by side</h3>
-        <p>This is my blueprint for the inside of the box: three compartments side by side in one row — Card first, then Token, then Dice at the very end.</p>
-        <p>Printed to order on my Ender 3 V2 in Tomball, TX — I print each box after you order.</p>
-        <div class="blueprint-row" role="img" aria-label="Deck box layout, left to right: Card compartment, Token compartment (same size as Card), and Dice compartment (smallest, last)">
-          <div class="blueprint-bay wide"><b>Card</b><span>First — full deck bay</span></div>
-          <div class="blueprint-bay wide"><b>Token</b><span>Second — same size as Card</span></div>
-          <div class="blueprint-bay small"><b>Dice</b><span>Last — smallest</span></div>
-        </div>
-        <div class="blueprint-parts">
-          <div class="blueprint-part blue"><b>Card — First</b><span>On the left, the same size as the Token compartment.</span></div>
-          <div class="blueprint-part blue"><b>Token — Second</b><span>Next to Card, the same size as the Card compartment.</span></div>
-          <div class="blueprint-part"><b>Dice — Last</b><span>At the very end, and the smallest of the three compartments.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- GAG CARDS — Eli's funny custom cards, in the Shop tab for fun.
        Each original card now sits in a before/after pair with its
@@ -997,26 +986,6 @@ document.getElementById("kmStop").addEventListener("click",function(){
   </section>
 
 
-  <!-- HOW TO ORDER — from Eli's Deck Boxes -->
-  <section id="order">
-    <div class="sec-head">
-      <h2>How to Order</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-num">01</div><p>Email me which box and color you want.</p></div>
-      <div class="step"><div class="step-num">02</div><p>I'll confirm the price, color and ready date.</p></div>
-      <div class="step"><div class="step-num">03</div><p>Pay by PayPal once confirmed.</p></div>
-      <div class="step"><div class="step-num">04</div><p>Pick up around Tomball, or I ship it.<small>Shipping is quoted separately.</small></p></div>
-    </div>
-    <ul class="details-list">
-      <li>Printed to order. I print each box after you order.</li>
-      <li>Colors depend on filament in stock, so ask.</li>
-      <li>Photos of finished boxes will be added soon.</li>
-    </ul>
-    <div class="cta-row">
-      <a class="btn btn-blue" href="mailto:sanghyeokkim0@gmail.com?subject=Deck%20box%20order">Order by email — sanghyeokkim0@gmail.com</a>
-    </div>
-  </section>
   </div><!-- /panel-shop -->
 
   <div id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
@@ -1243,7 +1212,7 @@ document.getElementById("kmStop").addEventListener("click",function(){
 
   // Tabs: Shop holds the buying, Videos holds the deck videos.
   // About Eli stays below the tabs, visible from either one.
-  var sectionTab = { boxes: 'shop', gag: 'shop', order: 'shop', decks: 'videos', goals: 'videos', watch: 'videos' };
+  var sectionTab = { gag: 'shop', decks: 'videos', goals: 'videos', watch: 'videos' };
   var panels = { shop: document.getElementById('panel-shop'), videos: document.getElementById('panel-videos') };
   var tabBtns = document.querySelectorAll('[data-tabbtn]');
   var tabLinks = document.querySelectorAll('[data-tablink]');
@@ -1360,7 +1329,7 @@ document.getElementById("kmStop").addEventListener("click",function(){
   });
 })();
 </script>
-<style>#km-gag,#gag{display:none}body.km-gag-tab main>*{display:none!important}body.km-gag-tab main>.km-chips,body.km-gag-tab main>#km-gag,body.km-gag-tab main>#gag{display:block!important}body.km-gag-tab main>.km-chips{display:flex!important}</style>
+<style>.km-buy{display:block;text-align:center;font-size:1.15rem;padding:16px 20px;margin-top:14px}#km-gag,#gag{display:none}body.km-gag-tab #panel-shop{display:block!important}body.km-gag-tab #gag{display:block!important}body.km-gag-tab main>*{display:none!important}body.km-gag-tab main>.km-chips,body.km-gag-tab main>#km-gag,body.km-gag-tab main>#gag{display:block!important}body.km-gag-tab main>.km-chips{display:flex!important}</style>
 <script>(function(){function gag(on){document.body.classList.toggle("km-gag-tab",on);window.scrollTo(0,0);}
 document.querySelectorAll(".km-chip,.km-shopcard").forEach(function(c){c.addEventListener("click",function(e){if(c.dataset.km==="km-gag"){e.preventDefault();gag(true);}else{gag(false);}});});
 document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener("click",function(){gag(a.getAttribute("data-goto")==="gag");});});
