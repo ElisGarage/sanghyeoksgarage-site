@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Kim Corp Deck Box — two tabs, one site. Shop tab: hinged 3D-printed deck boxes made to order in Tomball, TX (Standard $30, LP Counter $60), Eli's gag cards, and how to order. Videos tab: Real Talk Yu-Gi-Oh! with Eli — five decks, Night 1 and a bonus night of deck videos." />
 <link rel="icon" href="data:," />
-<title>Kim Corp Deck Box</title>
+<title>Kim Makes · Kim Corp Deck Box</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" />
@@ -392,6 +392,219 @@
 </header>
 
 <main class="wrap" id="top">
+<!-- KIM MAKES MERGED PREVIEW (not published) -->
+<style>
+body{padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(600px 400px at 10% 0%,rgba(47,123,255,.20),transparent 60%),
+ radial-gradient(500px 380px at 95% 20%,rgba(255,93,143,.14),transparent 60%),
+ radial-gradient(500px 400px at 50% 90%,rgba(255,201,60,.10),transparent 60%),
+ radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:auto,auto,auto,26px 26px}
+.km-chips{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:rgba(10,12,20,.88);backdrop-filter:blur(8px)}
+.km-chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:14px}
+.km-chip.km-active{background:#e11d2e;border-color:#e11d2e;color:#fff}
+.km-sec{margin:28px 0;padding:26px 20px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(13,16,28,.78)}
+.km-sec h2{margin:0 0 6px;font-size:clamp(28px,6vw,44px)}
+.km-tag{opacity:.85;margin:0 0 18px}
+.km-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.km-card{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;background:rgba(255,255,255,.04)}
+.km-price{font-weight:800;color:#ffd166}
+.km-commission{border-color:rgba(225,29,46,.55)}
+.km-form{display:grid;gap:12px;max-width:640px}
+.km-form label{font-weight:700;font-size:14px}
+.km-form input,.km-form select,.km-form textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#0b0e18;color:#fff;font:inherit}
+.km-btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;background:#e11d2e;color:#fff}
+.km-btn.alt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.km-note{font-size:14px;opacity:.85}
+.km-gagwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:start}
+.km-gagcard{aspect-ratio:63/88;max-width:320px;border-radius:18px;padding:18px;color:#fff;cursor:pointer;box-shadow:0 18px 50px -18px #ff5d8f;background:linear-gradient(160deg,#3b0f2e,#7a1245 45%,#1a0b2e)}
+.km-gagcard h3{margin:8px 0;font-size:26px;word-break:break-word}
+.km-player{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;display:none;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(10,12,20,.94);border:1px solid rgba(255,255,255,.2);color:#fff}
+.km-player.show{display:flex}
+.km-player iframe{width:72px;height:42px;border:0;border-radius:8px;flex:0 0 auto}
+.km-player .km-song{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px}
+.km-player button,.km-musicbtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:700}
+.km-picker{position:fixed;left:10px;right:10px;bottom:76px;z-index:81;display:none;max-height:46vh;overflow:auto;padding:14px;border-radius:18px;background:rgba(10,12,20,.97);border:1px solid rgba(255,255,255,.2);color:#fff}
+.km-picker.show{display:block}
+.km-picker h4{margin:12px 0 6px}
+.km-picker button{display:block;width:100%;text-align:left;margin:4px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;cursor:pointer}
+.km-musicbar{position:fixed;right:12px;bottom:12px;z-index:79}
+@media(max-width:560px){.km-sec{padding:20px 14px}.km-player iframe{width:56px;height:34px}}
+</style>
+<nav class="km-chips" aria-label="Kim Makes sections">
+ <a class="km-chip" href="#km-commission" data-km="km-commission">Commission</a>
+ <a class="km-chip" href="#km-sewing" data-km="km-sewing">Sewing</a>
+ <a class="km-chip" href="#km-printing" data-km="km-printing">3D Printing</a>
+ <a class="km-chip" href="#km-merch" data-km="km-merch">Merch</a>
+ <a class="km-chip" href="#km-deckbox" data-km="km-deckbox">Deck Box</a>
+ <a class="km-chip" href="#km-gag" data-km="km-gag">Gag Gift</a>
+ <a class="km-chip" href="#about" data-km="about">About</a>
+</nav>
+<section class="km-sec km-commission" id="km-commission">
+ <h2>Kim Makes — Commission</h2>
+ <p class="km-tag">Custom orders first. Sewing, 3D-printed motorcycles, merch, deck boxes, and gag cards — made by Eli in Tomball, Texas. Tell me what you want and I will reply with a price and timing before anything is made.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>1. Pick a thing</h3><p>Sewn clothes or bags, a motorcycle mini, merch, a Kim Corp deck box, or a gag card.</p></div>
+  <div class="km-card"><h3>2. Send the idea</h3><p>Use the form below. It prepares an email draft for you — nothing is sent until you press send in your own email app.</p></div>
+  <div class="km-card"><h3>3. Price first</h3><p>Items without a set price say “Ask for a price.” No price is guessed here.</p></div>
+ </div>
+ <form class="km-form" id="kmForm" style="margin-top:18px">
+  <label>Your name <input name="name" required autocomplete="name"></label>
+  <label>What do you want?
+   <select name="category" id="kmCategory">
+    <option>Commission / custom</option><option>Sewing</option><option>3D Printing — motorcycle</option>
+    <option>Merch</option><option>Deck Box (Kim Corp)</option><option>Gag Gift</option>
+   </select></label>
+  <label>Details <textarea name="details" id="kmDetails" rows="6" required placeholder="Size, colors, bike model, words on the card..."></textarea></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="km-btn" type="submit">Prepare email draft</button>
+   <button class="km-btn alt" type="button" id="kmCopy">Copy request text</button>
+  </div>
+  <p class="km-note">This preview site has no inbox, so the form does <strong>not</strong> send anything by itself. “Prepare email draft” opens your email app addressed to kimcorpdeckbox@gmail.com with the text filled in. You review it and press send yourself.</p>
+  <p class="km-note" id="kmStatus" role="status"></p>
+ </form>
+</section>
+<section class="km-sec" id="km-sewing"><h2>Sewing</h2><p class="km-tag">Clothes and bags, stitched by hand at the machine.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>Tote bag</h3><p>A carry-everything bag sewn to order. Pick your fabric and size.</p><p class="km-price">Ask for a price</p></div>
+  <div class="km-card"><h3>Pouch</h3><p>Zip pouches for cards, cables, dice, whatever needs a home.</p><p class="km-price">Ask for a price</p></div>
+  <div class="km-card"><h3>Sewn clothes</h3><p>Custom clothing pieces made to fit you, not a size chart.</p><p class="km-price">Ask for a price</p></div>
+ </div></section>
+<section class="km-sec" id="km-printing"><h2>3D Printing</h2><p class="km-tag">Motorcycle minis, printed layer by layer on the Ender 3.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>Ducati Panigale mini</h3><p>The dream bike, shelf-sized. Printed to order.</p><p class="km-price">Ask for a price</p></div>
+  <div class="km-card"><h3>Yamaha R3 mini</h3><p>The little blue sportbike as a miniature. Great gift for a rider.</p><p class="km-price">Ask for a price</p></div>
+  <div class="km-card"><h3>Your bike as a mini</h3><p>Got a bike you love? Ask about getting it printed as a miniature.</p><p class="km-price">Ask for a price</p></div>
+ </div><p class="km-note">Every mini is printed to order, so give it some time — big prints can run overnight.</p></section>
+<section class="km-sec" id="km-merch"><h2>Merch</h2><p class="km-tag">Clothing with the Kim Makes energy on it.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>Graphic tee</h3><p>A tee with a design that actually means something. Sizes by request.</p><p class="km-price">Ask for a price</p></div>
+  <div class="km-card"><h3>Hoodie</h3><p>Heavy, warm, and printed with the good stuff.</p><p class="km-price">Ask for a price</p></div>
+ </div></section>
+<section class="km-sec" id="km-deckbox"><h2>Deck Box</h2><p class="km-tag">From Kim Corp — kept in its own section. Full specs, blueprint, LP counter demo, and ordering are in the Shop section below.</p>
+ <div class="km-grid">
+  <div class="km-card"><h3>Kim Corp Deck Box — Standard</h3><p>Hinged 3D-printed box: deck bay, token bay the same size, smaller dice bay.</p><p class="km-price">$30</p></div>
+  <div class="km-card"><h3>Kim Corp Deck Box — LP Counter</h3><p>Same shell, life-point screen in the lid. (Called “Pro” in Kim Makes.)</p><p class="km-price">$60</p></div>
+ </div></section>
+<section class="km-sec" id="km-gag"><h2>Gag Gift</h2><p class="km-tag">Not a greeting card. A weaponized trading card with their name on it. Design it here, then Eli prints the real thing.</p>
+ <div class="km-gagwrap">
+  <div>
+   <label>Style
+    <select id="kmGagStyle"><option value="trap">Trap Card</option><option value="birthday">Birthday Roast</option><option value="legendary">Legendary</option></select></label>
+   <label style="display:block;margin-top:10px">Victim name <input id="kmVictim" value="Your Friend" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px"></label>
+   <label style="display:block;margin-top:10px">Roast <textarea id="kmRoast" rows="4" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px"></textarea></label>
+   <label style="display:block;margin-top:10px">Power <input type="range" id="kmPower" min="0" max="10000" step="100" value="4200"> <span id="kmPowerOut">4200</span></label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="km-btn alt" type="button" id="kmShuffle">Shuffle roast</button>
+    <button class="km-btn" type="button" id="kmMakeCard">Make this card</button>
+   </div>
+   <p class="km-price">Ask for a price</p>
+  </div>
+  <div class="km-gagcard" id="kmGagCard" title="Tap to flip">
+   <div id="kmGagFront"><small id="kmGagType">TRAP / INSTANT ROAST</small><h3 id="kmGagName">Your Friend</h3><p id="kmGagText"></p><p><strong>ATK / <span id="kmGagAtk">4200</span></strong></p></div>
+   <div id="kmGagBack" hidden><h3>YOU'VE BEEN GAG-CARDED</h3><p>Kim Makes · 1 of 1</p></div>
+  </div>
+ </div></section>
+<div class="km-musicbar" id="kmMusicBar"><button class="km-musicbtn" id="kmMusicOpen" type="button">♪ Music</button></div>
+<div class="km-picker" id="kmPicker" aria-label="Music picker"></div>
+<div class="km-player" id="kmPlayer">
+ <span id="kmFrameSlot"></span><span class="km-song" id="kmSongName"></span>
+ <button type="button" id="kmPause">Pause</button>
+ <button type="button" id="kmNext">Next</button>
+ <button type="button" id="kmStop">Stop</button>
+</div>
+<script>
+(function(){
+"use strict";
+// Clicked chip stays red; scrolling does not change it.
+document.querySelectorAll(".km-chip").forEach(function(c){c.addEventListener("click",function(){
+ document.querySelectorAll(".km-chip").forEach(function(x){x.classList.remove("km-active")});
+ c.classList.add("km-active");});});
+var first=document.querySelector('.km-chip[data-km="km-commission"]'); if(first)first.classList.add("km-active");
+// Commission: prepare draft only, never fake-send.
+function requestText(){var f=document.getElementById("kmForm");
+ return "Kim Makes commission request\nName: "+f.name.value+"\nCategory: "+f.category.value+"\nDetails:\n"+f.details.value;}
+document.getElementById("kmForm").addEventListener("submit",function(e){e.preventDefault();
+ var body=encodeURIComponent(requestText());
+ document.getElementById("kmStatus").textContent="Opening your email app with a draft. Nothing has been sent yet.";
+ window.location.href="mailto:kimcorpdeckbox@gmail.com?subject="+encodeURIComponent("Kim Makes commission request")+"&body="+body;});
+document.getElementById("kmCopy").addEventListener("click",function(){
+ var t=requestText(),s=document.getElementById("kmStatus");
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){s.textContent="Copied. Paste it into an email to kimcorpdeckbox@gmail.com.";},function(){s.textContent=t;});}
+ else{s.textContent=t;}});
+// Gag studio
+var ROASTS=["Activates when they say \u201cone more game\u201d at 2 a.m. They lose the game, the sleep, and the argument.",
+"Effect: All confidence is negated. Target must explain the group chat screenshot out loud.",
+"Summoned by opening the fridge for the third time and still finding nothing to eat.",
+"Once per turn: target says \u201cI'm on my way\u201d while still in bed. Everyone already knows.",
+"If this card is revealed, target owes snacks. No negotiation. The card has spoken.",
+"Power increases by 500 for every unread notification they are pretending not to see.",
+"Cannot be destroyed by excuses. Can only be defeated by actually doing the dishes.",
+"When played, target must dance for 10 seconds. Refusing doubles the embarrassment."];
+var STYLES={trap:{type:"TRAP / INSTANT ROAST",bg:"linear-gradient(160deg,#3b0f2e,#7a1245 45%,#1a0b2e)"},
+birthday:{type:"BIRTHDAY / LEVEL UP?",bg:"linear-gradient(160deg,#2e1a05,#8a5a12 45%,#241105)"},
+legendary:{type:"LEGENDARY / 1 OF 1",bg:"linear-gradient(160deg,#061a33,#0f4c9c 45%,#12082e)"}};
+var roastEl=document.getElementById("kmRoast"); roastEl.value=ROASTS[0];
+function gagSync(){var st=STYLES[document.getElementById("kmGagStyle").value];
+ document.getElementById("kmGagType").textContent=st.type;
+ document.getElementById("kmGagCard").style.background=st.bg;
+ document.getElementById("kmGagName").textContent=document.getElementById("kmVictim").value||"Your Friend";
+ document.getElementById("kmGagText").textContent=roastEl.value;
+ var p=document.getElementById("kmPower").value;
+ document.getElementById("kmPowerOut").textContent=p;document.getElementById("kmGagAtk").textContent=p;}
+["kmGagStyle","kmVictim","kmRoast","kmPower"].forEach(function(id){document.getElementById(id).addEventListener("input",gagSync);});
+document.getElementById("kmShuffle").addEventListener("click",function(){
+ var pool=ROASTS.filter(function(r){return r!==roastEl.value;});
+ roastEl.value=pool[Math.floor(Math.random()*pool.length)];gagSync();});
+document.getElementById("kmGagCard").addEventListener("click",function(){
+ var f=document.getElementById("kmGagFront"),b=document.getElementById("kmGagBack");
+ var showBack=f.hidden===false; f.hidden=showBack; b.hidden=!showBack;});
+document.getElementById("kmMakeCard").addEventListener("click",function(){
+ document.getElementById("kmCategory").value="Gag Gift";
+ document.getElementById("kmDetails").value="Gag card: "+document.getElementById("kmGagStyle").value+
+  " for "+(document.getElementById("kmVictim").value||"Your Friend")+". Roast: "+roastEl.value+
+  " Power: "+document.getElementById("kmPower").value;
+ document.getElementById("km-commission").scrollIntoView({behavior:"smooth"});});
+gagSync();
+// Music: real embeds, inside page, no autoplay, no YouTube link/button.
+var GROUPS=[
+ {title:"Chainsaw Man — Reze Arc",sounds:[
+  {label:"in the pool",id:"Y3UH_9ZV1-A"},{label:"in the sea",id:"KwOdIVN-BYE"},
+  {label:"IRIS OUT",id:"LmZD-TU96q4"},{label:"JANE DOE",id:"sPLqsLsooJY"},{label:"KICK BACK",id:"dFlDRhvM4L0"}]},
+ {title:"Anime songs",sounds:[
+  {label:"Kaikai Kitan",id:"1tk1pqwrOys"},{label:"Gurenge",id:"CwkzK-F0Y00"},
+  {label:"Mixed Nuts",id:"U_rWZK_8vUY"},{label:"Guren no Yumiya",id:"AW5_k_Cf4wM"},{label:"OVERLAP",id:"g6Zj_mu_QZ8"}]},
+ {title:"Engine noise — real bikes",sounds:[
+  {label:"Ducati 1199S",id:"eLOEK_w2v-Q"},{label:"Ducati V4",id:"vgRES2fABcE"},{label:"Yamaha R1",id:"Cq7ZFZ_TuFk"}]}];
+var ALL=[];GROUPS.forEach(function(g){g.sounds.forEach(function(s){ALL.push(s);});});
+var picker=document.getElementById("kmPicker"),player=document.getElementById("kmPlayer"),
+ slot=document.getElementById("kmFrameSlot"),nameEl=document.getElementById("kmSongName"),
+ pauseBtn=document.getElementById("kmPause"),playing=false,current=null;
+function addBtn(parent,label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;
+ b.addEventListener("click",fn);parent.appendChild(b);return b;}
+addBtn(picker,"Random",function(){play(ALL[Math.floor(Math.random()*ALL.length)]);});
+addBtn(picker,"Random anime song",function(){var a=GROUPS[0].sounds.concat(GROUPS[1].sounds);
+ play(a[Math.floor(Math.random()*a.length)]);});
+GROUPS.forEach(function(g){var h=document.createElement("h4");h.textContent=g.title;picker.appendChild(h);
+ g.sounds.forEach(function(s){addBtn(picker,s.label,function(){play(s);});});});
+function play(s){current=s;picker.classList.remove("show");player.classList.add("show");
+ document.getElementById("kmMusicBar").style.display="none";
+ nameEl.textContent=s.label;playing=true;pauseBtn.textContent="Pause";
+ slot.innerHTML='<iframe title="'+s.label+'" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/'+s.id+'?autoplay=1&loop=1&playlist='+s.id+'&rel=0&playsinline=1&controls=0&fs=0&disablekb=1&iv_load_policy=3&enablejsapi=1"></iframe>';}
+document.getElementById("kmMusicOpen").addEventListener("click",function(){picker.classList.toggle("show");});
+pauseBtn.addEventListener("click",function(){var fr=slot.querySelector("iframe");if(!fr)return;
+ playing=!playing;pauseBtn.textContent=playing?"Pause":"Play";
+ fr.contentWindow.postMessage(JSON.stringify({event:"command",func:playing?"playVideo":"pauseVideo",args:[]}),"*");});
+document.getElementById("kmNext").addEventListener("click",function(){
+ var pool=ALL.filter(function(s){return s!==current;});
+ play(pool[Math.floor(Math.random()*pool.length)]);});
+document.getElementById("kmStop").addEventListener("click",function(){
+ slot.innerHTML="";player.classList.remove("show");picker.classList.remove("show");
+ document.getElementById("kmMusicBar").style.display="";playing=false;current=null;});
+})();
+</script>
+<!-- /KIM MAKES MERGED PREVIEW -->
+
 
   <!-- HERO — both sites in one -->
   <div class="hero">
