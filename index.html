@@ -443,6 +443,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '|
       <a href="#videos" data-tablink="videos">Videos</a>
       <a href="#about">About Me</a>
       <a class="yt" href="https://www.youtube.com/@Eli_kim12" target="_blank" rel="noopener">YouTube ↗</a>
+      <button type="button" class="km-share-btn" data-km-share aria-label="Share Kim Makes with friends">↗ Share</button>
     </nav>
   </div>
 </header>
@@ -529,6 +530,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <div class="km-holiday">🎄 Holiday Sale — 10% off deck boxes! Standard <s>$30</s> $27 · Pro <s>$60</s> $54</div>
  <h2>What are you getting?</h2>
  <p class="km-tag">Sewn, printed, and made by Eli in Tomball, Texas. Tap a card to see it — custom idea? Commission is down below.</p>
+ <button type="button" class="km-share-btn km-share-big" data-km-share>↗ Share Kim Makes with friends</button> <span class="km-share-msg" role="status" aria-live="polite"></span>
  <div class="km-shopgrid">
   <a class="km-shopcard km-feature" href="#km-deckbox" data-km="km-deckbox"><span class="km-ico">▣</span><h3>Kim Makes Deck Box</h3><p>Hinged 3D-printed box — deck, tokens, and dice each get a bay.</p><span class="km-go">Holiday: Standard <s>$30</s> $27 · Pro <s>$60</s> $54 →</span></a>
   <a class="km-shopcard" href="#km-printing" data-km="km-printing"><span class="km-ico">🏍</span><h3>3D Motorcycle Minis</h3><p>Panigale, R3, or your bike — shelf-sized.</p><span class="km-go">See minis →</span></a>
@@ -1428,6 +1430,32 @@ document.addEventListener("visibilitychange",function(){
 });
 window.addEventListener("pagehide",function(){leftApp=true;});
 window.addEventListener("pageshow",function(e){if(e.persisted||leftApp){leftApp=false;showTitle();}});
+})();
+</script>
+<style>
+.km-share-btn{border:1px solid rgba(255,255,255,.35);background:#e11d2e;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.km-share-btn:hover,.km-share-btn:focus-visible{background:#ff2438;transform:translateY(-1px)}
+.km-share-btn:active{transform:scale(.97)}
+.km-share-big{font-size:17px;padding:13px 22px;margin:4px 0 6px}
+.km-share-msg{font-weight:700;color:#ffd166;margin-left:8px}
+@media(prefers-reduced-motion:reduce){.km-share-btn{transition:none}}
+</style>
+<script>
+(function(){
+  var url='https://sanghyeoksgarage.com/';
+  var data={title:'Kim Makes',text:'Check out Kim Makes — sewing, 3D-printed motorcycle minis, merch, deck boxes and gag gift cards, made by Eli!',url:url};
+  function msg(t){document.querySelectorAll('.km-share-msg').forEach(function(m){m.textContent=t;});}
+  function fallback(btn){
+    function done(){msg('Link copied — send it to your friends!');if(btn){var o=btn.textContent;btn.textContent='✓ Link copied';setTimeout(function(){btn.textContent=o;},2200);}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('Copy this link:',url);});}
+    else{prompt('Copy this link:',url);}
+  }
+  document.querySelectorAll('[data-km-share]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(navigator.share){navigator.share(data).catch(function(e){if(e&&e.name!=='AbortError')fallback(btn);});}
+      else fallback(btn);
+    });
+  });
 })();
 </script>
 </body>
