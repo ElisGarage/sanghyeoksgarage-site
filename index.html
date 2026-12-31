@@ -392,26 +392,19 @@
 #kmTitle .km-right{right:0}
 #kmTitle .km-center{position:relative;z-index:2;padding:24px;transition:opacity .45s ease,transform .6s ease;animation:kmIn .8s ease both}
 @keyframes kmIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
-#kmTitle img{width:min(62vw,300px);height:auto;margin:0 auto 8px;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(77,148,255,.25);animation:kmFloat 3.2s ease-in-out infinite}
+#kmTitle img{width:min(72vw,340px);display:block;height:auto;margin:0 auto 8px;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(77,148,255,.25);animation:kmFloat 3.2s ease-in-out infinite}
 @keyframes kmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#kmTitle h1{font-family:var(--display);font-size:clamp(42px,11vw,76px);letter-spacing:.06em;margin:6px 0 2px;line-height:1}
-#kmTitle .km-sub{letter-spacing:.34em;font-weight:700;color:var(--blue-bright);font-size:13px;text-transform:uppercase}
 #kmTitle .km-tap{margin:28px auto 0;display:inline-block;padding:14px 34px;border:2px solid var(--blue-bright);border-radius:999px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(22,99,255,.16);animation:kmPulse 1.6s ease-in-out infinite}
 @keyframes kmPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(77,148,255,.45)}50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(77,148,255,0)}}
-#kmTitle .km-skip{position:absolute;top:18px;right:18px;z-index:3;background:none;border:1px solid var(--line);color:var(--muted-2);border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
 #kmTitle.km-open .km-left{transform:translateX(-102%)}
 #kmTitle.km-open .km-right{transform:translateX(102%)}
 #kmTitle.km-open .km-center{opacity:0;transform:scale(1.18)}
-#kmTitle.km-open .km-skip{opacity:0}
 @media (prefers-reduced-motion:reduce){#kmTitle *,#kmTitle .km-half{animation:none!important;transition-duration:.15s!important}}
 </style>
 <div id="kmTitle" role="dialog" aria-label="Kim Makes title screen">
  <div class="km-half km-left"></div><div class="km-half km-right"></div>
- <button type="button" class="km-skip" id="kmTitleSkip">Skip</button>
  <div class="km-center">
   <img src="/assets/icon.svg?v=4" alt="Kim Makes black Ducati logo">
-  <h1>KIM MAKES</h1>
-  <div class="km-sub">Sew · Print · Create</div>
   <div class="km-tap">Tap to Open</div>
  </div>
 </div>
@@ -424,8 +417,12 @@ function open(){if(t.classList.contains('km-open'))return;
  t.classList.add('km-open');
  setTimeout(function(){t.remove();document.body.style.overflow='';},900);}
 t.addEventListener('click',open);
-document.getElementById('kmTitleSkip').addEventListener('click',function(e){e.stopPropagation();open();});
-document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')open();},{once:true});
+t.addEventListener('wheel',function(e){if(e.deltaY>8)open();},{passive:true});
+var kmY=null;
+t.addEventListener('touchstart',function(e){kmY=e.touches[0].clientY;},{passive:true});
+t.addEventListener('touchmove',function(e){if(kmY!==null&&kmY-e.touches[0].clientY>40)open();},{passive:true});
+t.addEventListener('touchend',function(e){if(kmY!==null&&e.changedTouches[0]&&kmY-e.changedTouches[0].clientY>40)open();kmY=null;},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='ArrowDown'||e.key==='PageDown')open();},{once:true});
 })();
 </script>
 
